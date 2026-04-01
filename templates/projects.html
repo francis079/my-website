@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Projects</title>
+    <script src="/static/script.js"></script>
+    <style>
+        #main-menu {
+            display: none;
+            background: #1565c0;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        #main-menu.show {
+            display: block;
+        }
+        #menu-btn {
+            background: #1e88e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        #main-menu a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        #main-menu a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <button id="menu-btn">☰ Menu</button>
+    <nav id="main-menu">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+    </nav>
+
+    <h1>My Projects</h1>
+    {% if projects %}
+        <ul>
+        {% for project in projects %}
+            <li style="margin-bottom: 15px;">
+                <strong>{{ project.title }}</strong><br>
+                <span>{{ project.description }}</span><br>
+                {% if project.link %}
+                    <a href="{{ project.link }}" target="_blank">View Project</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No projects yet. Add one below!</p>
+    {% endif %}
+
+    <h2>Add a New Project</h2>
+    <form method="post" style="margin-bottom: 30px;">
+        <label>Title:<br><input type="text" name="title" required></label><br><br>
+        <label>Description:<br><textarea name="description" required></textarea></label><br><br>
+        <label>Link (optional):<br><input type="url" name="link"></label><br><br>
+        <button type="submit">Add Project</button>
+    </form>
+
+    <a href="/">Back Home</a>
+
+</body>
+</html>
